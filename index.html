@@ -429,6 +429,55 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
 .previewtitle .titlethumb{min-height:150px;font-size:26px}.previewtitle .titlethumb>span{font-size:44px}.previewtitle p{text-align:center;font-size:14px}
 @media(max-width:560px){.wardrobegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wardrobegrid .rewardchoice{padding:8px}.rewardchoice .swatch{height:98px}.rewardthumb{min-height:135px}.rewardthumb .cback{--cw:83px}#rewardPreview{padding:14px}.previewheading h2{font-size:20px}}
 
+/* Persönliche Lieblingsgalerie: eine Seite, ohne weitere Sammelziele. */
+#view-gallery{padding:18px 14px 30px;max-width:1120px;margin:auto;color:#594664}
+.gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gallery-tools p{font-size:13px;margin:0}.gallery-tools button,.gallery-controls select{min-height:44px}
+.gallery-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 16px;padding:16px 20px;border:1px solid #dec7dc;border-radius:18px;background:linear-gradient(120deg,#fffaf0,#fce8ef,#eee9ff);color:#684a6d;text-align:left;box-shadow:0 4px 15px #79536e12}
+.gallery-entry b{display:block;font-size:18px}.gallery-entry small{display:block;margin-top:4px;font-size:13px}.gallery-entry>span:last-child{font-size:27px}
+.gallery-controls{display:flex;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#fffdf7;border:1px solid #e3d8df;border-radius:16px;margin-bottom:16px}
+.gallery-controls label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;flex:1;min-width:180px}
+.gallery-controls input,.gallery-controls select{font:inherit;font-size:16px;color:#594664;background:white;border:1px solid #cdbed2;border-radius:10px;padding:10px;width:100%;min-width:0}
+.gallery-controls input{user-select:text;-webkit-user-select:text;min-height:44px}
+.gallery-wall{--g-ink:#665047;--g-frame:#e8cdb0;--g-edge:#c8a482;--g-paper:#fffaf0;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;border:1px solid #e2d4bd;padding:30px clamp(12px,4vw,42px) 34px;background:radial-gradient(ellipse at 15% 90%,#cfe6b299,transparent 45%),radial-gradient(ellipse at 95% 10%,#f8d4e999,transparent 40%),#fff8e9;box-shadow:0 12px 35px #684b5b18;color:var(--g-ink)}
+.gallery-wall::before,.gallery-wall::after{position:absolute;pointer-events:none;z-index:-1;white-space:pre;font-size:25px;line-height:2;opacity:.65}
+.gallery-wall::before{content:'✿\A ❀\A ✿';left:8px;bottom:16px;color:#bc7295;transform:rotate(-12deg)}
+.gallery-wall::after{content:'❀\A ✿';right:8px;top:20px;color:#ba9060;transform:rotate(15deg)}
+.gallery-wall[data-motif="barn"]{--g-ink:#705139;--g-frame:#d8b58b;--g-edge:#a67d53;background:repeating-linear-gradient(0deg,#96724b18 0 2px,transparent 2px 95px),repeating-linear-gradient(92deg,#fff4df 0 30px,#f2e0c5 31px 32px,#faebd3 33px 68px)}
+.gallery-wall[data-motif="barn"]::before{content:'❦\A ❧';color:#9b8349}.gallery-wall[data-motif="barn"]::after{content:'❧\A ❦';color:#9b8349}
+.gallery-wall[data-motif="paws"]{--g-ink:#635077;--g-frame:#ddc9eb;--g-edge:#b69cc6;background:radial-gradient(ellipse at 0 100%,#d1edeb,transparent 55%),linear-gradient(135deg,#fff1f6,#f1eafb)}
+.gallery-wall[data-motif="paws"]::before{content:'🐾\A ♡\A 🐾';font-size:21px}.gallery-wall[data-motif="paws"]::after{content:'♡\A 🐾';font-size:21px}
+.gallery-wall[data-motif="night"]{--g-ink:#fff0c7;--g-frame:#c5b68b;--g-edge:#87784e;--g-paper:#fff9ec;background:radial-gradient(circle at 15% 20%,#fff5ce99 1px,transparent 2px) 0 0/67px 79px,radial-gradient(ellipse at top,#555c8d,#252f53 80%);border-color:#8c87ad}
+.gallery-wall[data-motif="night"]::before{content:'✧\A ⋆\A ✦';color:#ffe2a3}.gallery-wall[data-motif="night"]::after{content:'☾\A ✧';color:#ffe2a3}
+.gallery-wall[data-motif^="reward-"]{background:linear-gradient(#fffaf050,#fffaf050),var(--gallery-art) center/cover no-repeat,#f4efdd}
+.gallery-wall[data-motif^="reward-"]::before,.gallery-wall[data-motif^="reward-"]::after{content:none}
+.gallery-heading{position:relative;text-align:center;margin:0 auto 26px;max-width:90%;width:fit-content;padding:12px 24px;border:1px solid #d7bd9270;background:#fffaf0e8;border-radius:14px;color:#674f5b;box-shadow:0 3px 12px #5d3e4010}
+.gallery-heading small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:3px;margin-bottom:7px;color:#8e6c7c}
+.gallery-heading h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,3vw,32px);line-height:1.25;overflow-wrap:anywhere;font-weight:500}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:720px;margin:auto}
+.gallery-frame{--cw:clamp(105px,22vw,205px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;margin:0}
+.gallery-frame>button{position:relative;display:flex;align-items:center;justify-content:center;width:calc(var(--cw) + 22px);height:calc(var(--cw)*88/63 + 22px);padding:10px;border:2px solid var(--g-edge);border-radius:14px;background:var(--g-paper);box-shadow:0 0 0 4px var(--g-frame),0 8px 15px #342a3625;color:#846e7e;font:inherit;touch-action:manipulation}
+.gallery-frame>button:hover{outline:2px solid #c479a1;outline-offset:5px}.gallery-frame>button:focus-visible{outline:3px solid #ac4a80;outline-offset:6px}
+.gallery-frame .card{--cw:inherit;pointer-events:none;box-shadow:none}
+.gallery-frame .card .spark{display:none}.gallery-frame .card,.gallery-frame .card::before,.gallery-frame .card::after{animation:none!important}
+.gallery-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;border:1px dashed #cab3c4;border-radius:7px;background:linear-gradient(145deg,#ffffff90,#f8edf350);font-size:13px;padding:10px;line-height:1.5}
+.gallery-empty>span{font-size:33px;font-family:Georgia,serif;color:#c98aa4}
+.gallery-frame figcaption{font-size:12px;line-height:1.4;text-align:center;max-width:calc(var(--cw) + 20px);overflow-wrap:anywhere;padding:4px 10px;border-radius:8px;background:#fffaf0eb;color:#6b5361;min-height:25px}
+.gallery-footer{text-align:center;font-size:11px;letter-spacing:1px;margin:24px 0 0;color:var(--g-ink)}
+@keyframes galleryPlace{0%{opacity:.3;transform:scale(.94)}65%{box-shadow:0 0 0 4px var(--g-frame),0 0 24px #ffe1a6}100%{opacity:1;transform:scale(1)}}
+.gallery-frame.placed>button{animation:galleryPlace .65s ease-out}
+#galleryPicker{width:min(780px,94vw);max-height:88vh;max-height:88dvh;overflow:auto;border:1px solid #dbc7df;border-radius:24px;padding:20px;background:#fffdf8;color:#604963;box-shadow:0 20px 60px #35213d44}
+#galleryPicker::backdrop{background:#37224099;backdrop-filter:blur(4px)}
+#galleryPicker h2{font-size:21px;margin:0}#galleryPicker p{font-size:13px;line-height:1.5}
+.gallery-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.gallery-picker-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.gallery-picker-actions button{min-height:44px}
+.gallery-set-filter{display:flex;align-items:center;gap:10px;font-size:14px;margin:14px 0}.gallery-set-filter select{padding:10px;border-radius:10px;border:1px solid #cdbed2;font:inherit;color:inherit;background:#fff;min-width:0;min-height:44px;flex:1}
+.gallery-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
+.gallery-pick{border:1px solid #e1d3df;padding:8px;background:#fff;border-radius:14px;color:#604963;text-align:left;min-width:0;display:flex;flex-direction:column;gap:5px}
+.gallery-pick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}.gallery-pick b{font-size:13px;overflow-wrap:anywhere}.gallery-pick small{font-size:11px;line-height:1.4}.gallery-pick:hover{background:#fff1f6;border-color:#c97ea0}.gallery-pick[aria-pressed="true"]{border:2px solid #b96c93;background:#fff0f6}
+.gallery-picks .empty{color:#775e83;line-height:1.6;padding:24px 10px}
+@media(min-width:700px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px}.gallery-frame{--cw:clamp(150px,18vw,210px)}}
+@media(max-width:560px){#view-gallery{padding:12px 10px 24px}.gallery-wall{padding:24px 12px;border-radius:20px}.gallery-grid{gap:22px 14px}.gallery-frame{--cw:clamp(98px,31vw,168px)}.gallery-frame>button{width:calc(var(--cw) + 16px);height:calc(var(--cw)*88/63 + 16px);padding:7px}.gallery-heading{padding:12px 16px;margin-bottom:24px}.gallery-controls{padding:12px}.gallery-controls label{min-width:160px}.gallery-entry{padding:14px}#galleryPicker{padding:16px}.gallery-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body class="m-tf">
@@ -453,6 +502,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
       <div class="tfnote" id="tfInfo"></div>
     </section>
     <section id="view-tfalbum" class="hidden">
+      <button class="gallery-entry" id="openGallery"><span><b>♡ Meine Lieblingsgalerie</b><small>Ein schöner Platz für deine sechs Lieblingskarten</small></span><span aria-hidden="true">→</span></button>
       <div class="tfsets" id="tfSets2" style="margin-bottom:12px"></div>
       <div class="filters">
         <select id="tfRar"></select>
@@ -463,6 +513,18 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
       <div id="tfWardrobe"></div>
       <div class="rstats" id="tfStats"></div>
       <div class="cardGrid" id="tfGrid"></div>
+    </section>
+    <section id="view-gallery" class="hidden" aria-label="Meine Lieblingsgalerie">
+      <div class="gallery-tools"><button class="softbtn" id="galleryBack">‹ Zum Album</button><p>Deine Lieblingskarten aus allen Sets</p></div>
+      <details class="gallery-settings" open><summary>✎ Galerie gestalten</summary>
+        <div class="gallery-controls"><label for="galleryTitle">Dein Galerietitel<input id="galleryTitle" maxlength="48" placeholder="Meine tierischen Schätze" autocomplete="off"></label><label for="galleryMotif">Dein Motiv<select id="galleryMotif"></select></label></div>
+      </details>
+      <div class="gallery-wall" id="galleryWall">
+        <div class="gallery-heading"><small>Meine Lieblingsgalerie</small><h2 id="galleryHeading"></h2></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <p class="gallery-footer">Mit Liebe ausgesucht ♡</p>
+      </div>
+      <p class="tfnote" id="galleryHint">Tippe auf einen Rahmen, um eine Karte auszuwählen.</p>
     </section>
     <section id="view-quiz" class="hidden">
       <h2 class="vhead">🧠 Tierquiz</h2>
@@ -1038,6 +1100,84 @@ document.addEventListener('click', e => {
 /* =========================================================
    Belohnungssystem: Herzchen, Tagesgeschenk, Quiz, Tauschen, Tageslimit
    ========================================================= */
+/* Eine Galerie für alle Sets; Karten werden angezeigt, niemals verbraucht. */
+const GALLERY_MOTIFS = [
+  {value:'flowers',name:'Blumenwiese',icon:'🌼'},
+  {value:'barn',name:'Scheunenwand',icon:'🪵'},
+  {value:'paws',name:'Pfoten & Hufe',icon:'🐾'},
+  {value:'night',name:'Sternennacht',icon:'🌙'}
+];
+const galleryTitleDefault = 'Meine tierischen Schätze';
+function galleryMotifs(){
+  return [...GALLERY_MOTIFS,...COSMETICS.filter(r=>r.kind==='theme' && r.value!=='classic' && tfSave.cosmetics.unlocked.includes(r.id))
+    .map(r=>({value:'reward-'+r.value,name:r.name+' · Belohnungsmotiv',icon:r.icon,art:r.value}))];
+}
+function normalizeGallery(){
+  const raw=tfSave.gallery && typeof tfSave.gallery==='object' ? tfSave.gallery : {};
+  const used=new Set(),slots=Array.from({length:6},(_,i)=>{
+    const id=Array.isArray(raw.slots)?raw.slots[i]:null,c=typeof id==='string'?TF_BY_ID[id]:null;
+    if(!c || !(tfOwned(c.set)[id]>0) || used.has(id))return null;
+    used.add(id);return id;
+  });
+  const gallery={title:typeof raw.title==='string'?raw.title.slice(0,48):'',motif:galleryMotifs().some(m=>m.value===raw.motif)?raw.motif:'flowers',slots};
+  const changed=JSON.stringify(raw)!==JSON.stringify(gallery);
+  tfSave.gallery=gallery;
+  if(changed)tfPersist();
+  return gallery;
+}
+function renderGallery(placed=-1){
+  const g=normalizeGallery(),motifs=galleryMotifs(),motif=motifs.find(m=>m.value===g.motif);
+  $('#galleryTitle').value=g.title;
+  $('#galleryHeading').textContent=g.title.trim()||galleryTitleDefault;
+  const select=$('#galleryMotif');select.replaceChildren();
+  for(const m of motifs){const option=document.createElement('option');option.value=m.value;option.textContent=m.icon+' '+m.name;select.append(option);}
+  select.value=g.motif;
+  const wall=$('#galleryWall');wall.dataset.motif=g.motif;
+  if(motif.art)wall.style.setProperty('--gallery-art',`var(--tf-${motif.art}-art)`);else wall.style.removeProperty('--gallery-art');
+  $('#galleryGrid').innerHTML=g.slots.map((id,i)=>{
+    const c=TF_BY_ID[id];
+    return `<figure class="gallery-frame ${placed===i?'placed':''}"><button type="button" data-gallery-slot="${i}" aria-label="Platz ${i+1}${c?': '+esc(c.name).replace(/"/g,'&quot;')+' – ansehen oder ändern':' – Lieblingskarte wählen'}">${c?tfCardHTML(c):'<span class="gallery-empty"><span aria-hidden="true">♡</span>Lieblingskarte<br>wählen</span>'}</button><figcaption>${c?esc(c.name):'Dein Lieblingsplatz '+(i+1)}</figcaption></figure>`;
+  }).join('');
+  $('#galleryHint').textContent=store.persistent?'Tippe auf einen Rahmen zum Auswählen oder Ändern. Deine Galerie wird automatisch gespeichert.':'Tippe auf einen Rahmen zum Auswählen oder Ändern. Hier bleibt deine Galerie nur bis zum Schließen erhalten.';
+}
+const galleryDialog=document.createElement('dialog');galleryDialog.id='galleryPicker';galleryDialog.setAttribute('aria-labelledby','galleryPickerTitle');document.body.append(galleryDialog);
+let gallerySlot=0,galleryFilter='all';
+function renderGalleryChoices(){
+  const g=tfSave.gallery,used=new Set(g.slots.filter((id,i)=>id&&i!==gallerySlot));
+  const all=Object.values(TF_BY_ID).filter(c=>tfOwned(c.set)[c.id]>0),cards=all.filter(c=>(galleryFilter==='all'||c.set===galleryFilter)&&!used.has(c.id));
+  $('#galleryChoices').innerHTML=cards.length?cards.map(c=>`<button type="button" class="gallery-pick" data-gallery-card="${c.id}" aria-pressed="${g.slots[gallerySlot]===c.id}"><img src="${TF_IMG[c.id]}" alt="" draggable="false"><b>${esc(c.name)}</b><small>${esc(TF_SETS[c.set].name)}${c.young?' · '+esc(c.youngLabel):''}${g.slots[gallerySlot]===c.id?' · An diesem Platz':''}</small></button>`).join(''):
+    `<p class="empty">${!all.length?'Sammle zuerst Karten aus einem Pack. Danach kannst du hier deine Lieblinge aussuchen.':'Hier ist gerade keine weitere Karte frei. Wähle ein anderes Set oder tausche eine Karte an ihrem bisherigen Platz aus.'}</p>`;
+}
+function openGallerySlot(slot){
+  if(!Number.isInteger(slot)||slot<0||slot>=6)return;
+  const g=normalizeGallery(),c=TF_BY_ID[g.slots[slot]];gallerySlot=slot;galleryFilter='all';
+  galleryDialog.innerHTML=`<div class="gallery-picker-head"><h2 id="galleryPickerTitle">${c?'Dein Lieblingsplatz':'Lieblingskarte wählen'} · ${slot+1}</h2><button type="button" class="rewardclose" data-gallery-close aria-label="Kartenauswahl schließen">✕</button></div>
+    ${c?`<p>Hier hängt gerade <b>${esc(c.name)}</b>. Wähle unten eine Karte zum Austauschen.</p><div class="gallery-picker-actions"><button type="button" class="softbtn" data-gallery-view>Karte groß ansehen</button><button type="button" class="softbtn" data-gallery-remove>Aus Galerie entfernen</button></div>`:'<p>Such dir eine deiner gesammelten Karten aus. Jede Karte hat einen Platz in deiner Galerie.</p>'}
+    <label class="gallery-set-filter" for="gallerySet">Karten aus<select id="gallerySet"><option value="all">Allen Sets</option>${Object.entries(TF_SETS).map(([sk,s])=>`<option value="${sk}">${s.icon} ${esc(s.name)}</option>`).join('')}</select></label><div class="gallery-picks" id="galleryChoices"></div>`;
+  renderGalleryChoices();galleryDialog.showModal();galleryDialog.scrollTop=0;
+}
+function closeGalleryPicker(){galleryDialog.close();}
+galleryDialog.addEventListener('close',()=>{
+  $('#galleryGrid').querySelector(`[data-gallery-slot="${gallerySlot}"]`)?.focus({preventScroll:true});
+});
+galleryDialog.addEventListener('change',e=>{if(e.target.id==='gallerySet'){galleryFilter=e.target.value;renderGalleryChoices();}});
+galleryDialog.addEventListener('click',e=>{
+  if(e.target.closest('[data-gallery-close]')){closeGalleryPicker();return;}
+  if(e.target===galleryDialog){const b=galleryDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeGalleryPicker();return;}
+  if(e.target.closest('[data-gallery-view]')){const id=tfSave.gallery.slots[gallerySlot];closeGalleryPicker();if(id)openZoom(id);return;}
+  const card=e.target.closest('[data-gallery-card]'),remove=e.target.closest('[data-gallery-remove]');
+  if(!card&&!remove)return;
+  const g=normalizeGallery(),id=card?.dataset.galleryCard,c=TF_BY_ID[id];
+  if(card&&(!c||!(tfOwned(c.set)[id]>0)||g.slots.some((value,i)=>i!==gallerySlot&&value===id)))return;
+  g.slots[gallerySlot]=remove?null:id;tfPersist();renderGallery(remove?-1:gallerySlot);closeGalleryPicker();sfx.click();
+  dkToast(remove?'Karte aus der Galerie entfernt. Sie bleibt in deiner Sammlung.':'Deine Lieblingskarte hat ihren Platz gefunden!');
+});
+$('#galleryGrid').addEventListener('click',e=>{const button=e.target.closest('[data-gallery-slot]');if(button)openGallerySlot(Number(button.dataset.gallerySlot));});
+$('#galleryTitle').addEventListener('input',e=>{tfSave.gallery.title=e.target.value.slice(0,48);$('#galleryHeading').textContent=tfSave.gallery.title.trim()||galleryTitleDefault;tfPersist();});
+$('#galleryMotif').addEventListener('change',e=>{if(!galleryMotifs().some(m=>m.value===e.target.value))return;tfSave.gallery.motif=e.target.value;tfPersist();renderGallery();});
+$('#openGallery').addEventListener('click',()=>{sfx.click();showView('gallery');$('main').scrollTop=0;});
+$('#galleryBack').addEventListener('click',()=>{sfx.click();showView('tfalbum');$('main').scrollTop=0;});
+
 // Alle Werte hier zentral anpassbar
 const ECO = {
   packCost: 10,        // Herzchen pro Pack
@@ -1395,9 +1535,9 @@ $('#parentBox').addEventListener('click', e => {
   if (b){ const n = +b.dataset.bonus; addHearts(n); dkToast(`+${n} 💖 Bonus vergeben`); renderParent(); return; }
   if (id === 'pDayReset') confirmTwice(e.target, 'pday', 'Tageslimit heute zurücksetzen', () => { tfSave.day = null; tfDay(); tfPersist(); updateHearts(); renderParent(); dkToast('Tageslimit zurückgesetzt.'); });
   if (id === 'tfReset') confirmTwice(e.target, 'tfrst', e.target.textContent, () => {
-    tfSave.sets[tfCur()] = {owned:{}, packs:0, milestones:[]}; tfSave.duels[tfCur()].active=null; tradeSelection = {}; armedWish = null; QZ = null; tfPersist(); dkToast('Sammlung des Sets zurückgesetzt.'); renderParent(); });
+    tfSave.sets[tfCur()] = {owned:{}, packs:0, milestones:[]}; tfSave.duels[tfCur()].active=null; tradeSelection = {}; armedWish = null; QZ = null; normalizeGallery(); tfPersist(); dkToast('Sammlung des Sets zurückgesetzt.'); renderParent(); });
   if (id === 'tfResetAll') confirmTwice(e.target, 'tfrstAll', 'Alle Sets', () => {
-    tfSave.sets = Object.fromEntries(Object.keys(TF_SETS).map(sk=>[sk,{owned:{},packs:0,milestones:[]}])); Object.values(tfSave.duels).forEach(d=>d.active=null); tradeSelection = {}; armedWish = null; QZ = null; tfPersist(); dkToast('Alle Sets zurückgesetzt.'); renderParent(); });
+    tfSave.sets = Object.fromEntries(Object.keys(TF_SETS).map(sk=>[sk,{owned:{},packs:0,milestones:[]}])); Object.values(tfSave.duels).forEach(d=>d.active=null); tradeSelection = {}; armedWish = null; QZ = null; normalizeGallery(); tfPersist(); dkToast('Alle Sets zurückgesetzt.'); renderParent(); });
   if (id === 'pLearningReset') confirmTwice(e.target, 'learningReset', 'Lernfortschritt zurücksetzen', () => {
     tfSave.learning = {}; Object.keys(TF_SETS).forEach(sk=>tfSave.expert[sk]={answered:0,correct:0}); QZ = null; tfPersist(); dkToast('Lernfortschritt zurückgesetzt.'); renderParent(); });
   if (id === 'pDuelReset') confirmTwice(e.target, 'duelReset', 'Duellfortschritt zurücksetzen', () => {
@@ -1683,13 +1823,15 @@ $('#zoom').style.perspective = '1000px';
    Navigation, Ton
    ========================================================= */
 let curView = 'tfpacks';
-const VIEWS = {tfpacks:['#view-tfpacks','#tabTfPacks'], tfalbum:['#view-tfalbum','#tabTfAlbum'], quiz:['#view-quiz','#tabQuiz'], duel:['#view-duel','#tabDuel'], trade:['#view-trade','#tabTrade']};
+const VIEWS = {tfpacks:['#view-tfpacks','#tabTfPacks'], tfalbum:['#view-tfalbum','#tabTfAlbum'], gallery:['#view-gallery','#tabTfAlbum'], quiz:['#view-quiz','#tabQuiz'], duel:['#view-duel','#tabDuel'], trade:['#view-trade','#tabTrade']};
 function showView(v){
   curView = v;
   syncCosmetics(); applyCosmetics();
-  Object.entries(VIEWS).forEach(([k,[sec,tab]]) => { $(sec).classList.toggle('hidden', k!==v); $(tab).classList.toggle('active', k===v); });
+  Object.entries(VIEWS).forEach(([k,[sec]]) => $(sec).classList.toggle('hidden',k!==v));
+  new Set(Object.values(VIEWS).map(([,tab])=>tab)).forEach(tab=>$(tab).classList.toggle('active',tab===VIEWS[v][1]));
   if (v==='tfpacks') renderTfPacks();
   if (v==='tfalbum') renderTfAlbum();
+  if (v==='gallery') renderGallery();
   if (v==='quiz') renderQuiz();
   if (v==='trade') renderTrade();
   if (v==='duel') renderDuel();
@@ -1725,6 +1867,8 @@ function confirmTwice(btn, key, label, action){
 
 document.addEventListener('pointerdown', () => audio(), {once:true});
 SRC = TF_SRC;
+syncCosmetics();
+normalizeGallery();
 tfPersist();
 showView('tfpacks');
 
