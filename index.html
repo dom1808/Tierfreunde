@@ -248,10 +248,13 @@ body.m-tf .danger{background:rgba(255,255,255,.7);color:#c0394f;border-color:#f0
 .tfc .tnm{flex:1;min-width:0;font-weight:900;font-size:var(--name-size,1em);white-space:nowrap}
 .tfc .tbadge{font-size:.55em;font-weight:900;border-radius:1em;padding:.15em .55em;color:#fff;background:#e8789a;white-space:nowrap}
 .tfc.tf-h .tbadge{background:#4aa3d8}
-.tfc .tart{margin:.28em 0 .4em;border-radius:.55em;overflow:hidden;aspect-ratio:16/10;flex:1 1 auto;min-height:5em;border:.16em solid #f2a5b8;background:#f4ece0}
+.tfc:not(.full) .tin{display:grid;grid-template-rows:1.2em 10.25em minmax(0,1fr) 3.5em .75em;gap:.25em}
+.tfc .tart{margin:0;border-radius:.55em;overflow:hidden;position:relative;min-height:0;border:.16em solid #f2a5b8;background:#f4ece0}
 .tfc.tf-h .tart{border-color:#9fd2ef}
-.tfc .tart img,.tfc .tart svg{width:100%;height:100%;object-fit:cover;display:block}
-.tfc .trows{display:grid;grid-template-columns:auto 1fr;gap:.22em .5em;font-size:.66em;line-height:1.3;background:#fff3f6;border-radius:.55em;padding:.4em .45em}
+.tfc .tart img,.tfc .tart svg{width:100%;height:100%;object-fit:cover;object-position:var(--art-position,50% 25%);display:block}
+.tfc.full .tart img{object-position:50% 0%}
+.tfc:not(.full) .trows,.tfc:not(.full) .tfact{min-height:0;margin:0}
+.tfc .trows{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:.22em .5em;font-size:.66em;line-height:1.3;background:#fff3f6;border-radius:.55em;padding:.4em .45em}
 .tfc.tf-h .trows{background:#eef7fc}
 .tfc .trows b{display:flex;align-items:flex-start;gap:.3em}
 .tfc .trows>span{min-width:0;overflow-wrap:anywhere}
@@ -273,7 +276,7 @@ body.m-tf .danger{background:rgba(255,255,255,.7);color:#c0394f;border-color:#f0
 /* Fohlen & Welpen: Vollbild-Karte (wie Art Rare) */
 .card.tfc.full{padding:.32em}
 .tfc.full .tin{background:transparent;padding:.35em .4em .3em;overflow:hidden}
-.tfc.full .tart{position:absolute;inset:0;margin:0;border:none;border-radius:.6em;aspect-ratio:auto;z-index:0}
+.tfc.full .tart{position:absolute;inset:1.85em 0 0;margin:0;border:none;border-radius:.6em;aspect-ratio:auto;z-index:0}
 .tfc.full .thd,.tfc.full .trows,.tfc.full .tfact,.tfc.full .tft{position:relative;z-index:1}
 .tfc.full .thd{background:rgba(255,255,255,.82);border-radius:.5em;padding:.15em .4em}
 .tfc.full .tfact{margin-top:auto;border-radius:.6em;background:rgba(255,241,220,.95)}
@@ -365,7 +368,7 @@ body.m-tf[data-theme="sunset"]{background:linear-gradient(160deg,#ffd8b4,#ffd5dc
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8b52be;outline-offset:3px}
 @media(max-width:560px){.stamps{gap:5px}.stamp{font-size:10px;padding:9px 3px}.tradeitem{grid-template-columns:40px 1fr auto;gap:6px}.tradeitem img{width:40px;height:40px}.tradeitem label{font-size:12px}.qopts.long{grid-template-columns:1fr}}
 @media(max-width:360px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp{font-size:12px;padding:10px 5px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 .pbox{background:#fff;color:#3b2f4a;border-radius:18px;padding:18px;width:min(92vw,420px);max-height:80vh;overflow:auto;text-align:center}
 .pbox h3{margin:0 0 8px;color:#5a3d7a}
 #pinIn{font-size:28px;letter-spacing:12px;text-align:center;width:160px;padding:8px;border:2px solid #e3d6f0;border-radius:12px;margin:6px 0}
@@ -476,6 +479,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
 .gallery-pick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}.gallery-pick b{font-size:13px;overflow-wrap:anywhere}.gallery-pick small{font-size:11px;line-height:1.4}.gallery-pick:hover{background:#fff1f6;border-color:#c97ea0}.gallery-pick[aria-pressed="true"]{border:2px solid #b96c93;background:#fff0f6}
 .gallery-picks .empty{color:#775e83;line-height:1.6;padding:24px 10px}
 @media(min-width:700px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px}.gallery-frame{--cw:clamp(150px,18vw,210px)}}
+@media(min-width:1100px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;max-width:1020px}.gallery-frame{--cw:clamp(130px,12vw,160px)}}
 @media(max-width:560px){#view-gallery{padding:12px 10px 24px}.gallery-wall{padding:24px 12px;border-radius:20px}.gallery-grid{gap:22px 14px}.gallery-frame{--cw:clamp(98px,31vw,168px)}.gallery-frame>button{width:calc(var(--cw) + 16px);height:calc(var(--cw)*88/63 + 16px);padding:7px}.gallery-heading{padding:12px 16px;margin-bottom:24px}.gallery-controls{padding:12px}.gallery-controls label{min-width:160px}.gallery-entry{padding:14px}#galleryPicker{padding:16px}.gallery-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Tierwelten: ruhiger Wechsel im aktuellen Bereich, große Bilderbuch-Cover. */
 .tfsets{width:100%;margin:0 auto 14px;max-width:1050px}
@@ -499,7 +503,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
 .card.tfc.tf-s{background:linear-gradient(145deg,#ffedb0,#dbad66 55%,#c68058)}.tfc.tf-s .tbadge{background:#a26639}.tfc.tf-s .tart{border-color:#e5bd82}.tfc.tf-s .trows{background:#fff5e4}.tfc.tf-s .trows b{color:#926134}.tfc.tf-s .tfact{background:#fff9dc;border-color:#dfbd76}.tfc.full.tf-s .tfact{background:#fff8e4f2}
 .local-file [data-web-only],.standalone [data-web-only]{display:none!important}
 </style>
-<meta name="tierfreunde-version" content="91d64e63136d4c275078">
+<meta name="tierfreunde-version" content="f06b326e5495dd6bef2a">
 </head>
 <body class="m-tf">
 <div id="app">
@@ -524,7 +528,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
       <p class="tfnote" id="offlineState" data-web-only role="status"></p>
     </section>
     <section id="view-tfalbum" class="hidden">
-      <button class="gallery-entry" id="openGallery"><span><b>♡ Meine Lieblingsgalerie</b><small>Ein schöner Platz für deine sechs Lieblingskarten</small></span><span aria-hidden="true">→</span></button>
+      <button class="gallery-entry" id="openGallery"><span><b>♡ Meine Lieblingsgalerie</b><small>Ein schöner Platz für deine zehn Lieblingskarten</small></span><span aria-hidden="true">→</span></button>
       <div class="tfsets" id="tfSets2" style="margin-bottom:12px"></div>
       <div class="filters">
         <select id="tfRar"></select>
@@ -1113,12 +1117,19 @@ function cardLabel(kind,label){
 }
 const nameMeasure=document.createElement('canvas').getContext('2d');
 function cardNameSize(name,badge,young){
-  nameMeasure.font='900 100px "Segoe UI"';
+  const family=getComputedStyle(document.body).fontFamily;
+  nameMeasure.font=`900 100px ${family}`;
   const nameWidth=nameMeasure.measureText(name).width/100;
-  nameMeasure.font='900 55px "Segoe UI"';
+  nameMeasure.font=`900 55px ${family}`;
   const badgeWidth=nameMeasure.measureText(badge).width/100+.605;
-  return Math.min(1,Math.floor(((young?15.2:16)-badgeWidth-.4)/nameWidth*100)/100);
+  return Math.min(1,Math.floor(((young?15.61:16.17)-badgeWidth-.45)/nameWidth*100)/100);
 }
+// High heads, ears and antlers stay inside the shared, fully filled art window.
+const CARD_ART_POSITION={
+  w008:'50% 0%',w013:'50% 0%',w015:'50% 0%',w016:'50% 0%',w017:'50% 0%',w021:'50% 0%',w022:'50% 0%',
+  m004:'50% 0%',m005:'50% 0%',m006:'50% 0%',m007:'50% 0%',m015:'50% 0%',
+  s001:'50% 0%',s002:'50% 0%',s009:'50% 0%',s011:'50% 0%',s014:'50% 0%',s015:'50% 0%',s018:'50% 0%',s019:'50% 0%',s021:'50% 0%'
+};
 function tfCardHTML(c, extra=''){
   const S = TF_SETS[c.set], R = TF_RAR[c.rar];
   const sp = c.rar==='KG' || c.rar==='KX' ? Array.from({length:5},(_, i)=>`<i class="spark" style="left:${8+((i*37)%84)}%;top:${6+((i*53)%88)}%;animation-delay:${(i*.3).toFixed(2)}s"></i>`).join('') : '';
@@ -1126,7 +1137,7 @@ function tfCardHTML(c, extra=''){
   return `<div class="card tfc ${S.cls} k-${c.rar} ${c.young ? 'full' : ''} ${extra}" data-id="${c.id}">
     <div class="tin">
       <div class="thd"><span class="tnm" style="--name-size:${cardNameSize(c.name,c.young?c.youngLabel:R.name,c.young)}em">${esc(c.name)}</span><span class="tbadge">${c.young ? esc(c.youngLabel) : R.name}</span></div>
-      <div class="tart">${tfArt(c)}</div>
+      <div class="tart" style="--art-position:${CARD_ART_POSITION[c.id]||'50% 25%'}">${tfArt(c)}</div>
       ${c.young?'':`<div class="trows">${cardLabel('origin',S.originLbl||'Herkunft')}<span>${esc(c.origin)}</span>${cardLabel('size','Größe'+adult)}<span>${esc(c.size)}</span>
         ${cardLabel('weight','Gewicht'+adult)}<span>${esc(c.weight)}</span>${cardLabel('chr',S.charLbl||'Charakter')}<span>${esc(c.chr)}</span>${cardLabel('col',S.colLbl||'Farben')}<span>${esc(c.col)}</span></div>`}
       <div class="tfact"><b>💡 Wusstest du schon?</b>${esc(c.fact)}</div>
@@ -1134,6 +1145,42 @@ function tfCardHTML(c, extra=''){
     </div>${sp}
   </div>`;
 }
+// Measure the actual device font and space, including badges, at every card size.
+// Text can shrink within its own area; it never takes space from the illustration.
+function fitCardLayout(card){
+  if(!card.isConnected)return;
+  const name=card.querySelector('.tnm');
+  // Layout width stays stable while cards flip, rotate or pop into view.
+  const available=parseFloat(getComputedStyle(name).width)||name.clientWidth;
+  if(!available)return;
+  const font=getComputedStyle(name.parentElement);
+  nameMeasure.font=`900 ${font.fontSize} ${font.fontFamily}`;
+  const width=nameMeasure.measureText(name.textContent).width;
+  name.style.setProperty('--name-size',`${Math.max(.1,Math.min(1,Math.floor((available-.5)/width*1000)/1000))}em`);
+  if(card.classList.contains('full'))return;
+  for(const [selector,start]of [['.trows',.66],['.tfact',.62]]){
+    const box=card.querySelector(selector);
+    for(let size=start;size>=.44;size-=.01){
+      box.style.fontSize=`${size.toFixed(2)}em`;
+      const range=document.createRange();range.selectNodeContents(box);
+      const bounds=box.getBoundingClientRect();
+      if(box.scrollHeight<=box.clientHeight&&range.getBoundingClientRect().bottom<=bounds.bottom-.5)break;
+    }
+  }
+}
+const cardLayoutObserver=new ResizeObserver(entries=>entries.forEach(({target})=>fitCardLayout(target)));
+function visitLayoutCards(node,visit){
+  if(node.nodeType!==1)return;
+  if(node.matches('.card.tfc'))visit(node);
+  node.querySelectorAll('.card.tfc').forEach(visit);
+}
+new MutationObserver(records=>{
+  for(const record of records){
+    record.removedNodes.forEach(node=>visitLayoutCards(node,card=>cardLayoutObserver.unobserve(card)));
+    record.addedNodes.forEach(node=>visitLayoutCards(node,card=>{cardLayoutObserver.observe(card);fitCardLayout(card);}));
+  }
+}).observe(document.body,{childList:true,subtree:true});
+document.fonts.ready.then(()=>document.querySelectorAll('.card.tfc').forEach(fitCardLayout));
 function cardInfoHTML(c){
   const meta=TF_REVIEW.cards[c.id], sources=(meta?.sources||[]).map(id=>TF_REVIEW.sources[id]).filter(Boolean);
   if(TF_SETS[c.set].originLbl==='Lebensraum')return `<details><summary>📖 Kartenangaben & Quellen</summary><p>${esc(TF_SETS[c.set].scopeDescription||'Waldfreunde zeigen Tiere europäischer Wälder, Waldränder und benachbarter Lebensräume.')} Lebensraum und Lebensweise sind Beispiele, keine vollständigen Listen. Jedes Tier ist anders.</p><p>„ca.“ heißt ungefähr. Größen werden je nach Art als Körperlänge, Schulterhöhe oder Länge mit Schwanz angegeben. Darum vergleichen wir im Duell nur Gewichte. Gramm werden dafür in Kilogramm umgerechnet. Ohne belegte Gewichtsangabe gibt es keinen Duellwert.</p>${c.young?`<p><b>Wenn dein ${esc(c.youngLabel)} groß ist:</b> Die folgenden Angaben beschreiben die erwachsene Art, nicht das Jungtier auf dem Bild.</p><dl class="youngfacts"><dt>Lebensraum</dt><dd>${esc(c.origin)}</dd><dt>Größe</dt><dd>${esc(c.size)}</dd><dt>Gewicht</dt><dd>${esc(c.weight)}</dd><dt>Lebensweise</dt><dd>${esc(c.chr)}</dd><dt>Merkmale</dt><dd>${esc(c.col)}</dd></dl>`:''}<p>${esc(meta?.scope||'')}</p><p>Seltenheit beschreibt die Ziehchance der Karte, nicht die Häufigkeit des Tieres in der Natur. Inhalte geprüft: ${TF_REVIEW.setReviewedAt?.[c.set]||TF_REVIEW.woodlandReviewedAt||'2026-11-27'}.</p><ul>${sources.map(s=>`<li><a href="${s.url.replace(/&/g,'&amp;')}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details>`;
@@ -1250,13 +1297,14 @@ const GALLERY_MOTIFS = [
   {value:'night',name:'Sternennacht',icon:'🌙'}
 ];
 const galleryTitleDefault = 'Meine tierischen Schätze';
+const GALLERY_SLOT_COUNT = 10;
 function galleryMotifs(){
   return [...GALLERY_MOTIFS,...COSMETICS.filter(r=>r.kind==='theme' && r.value!=='classic' && tfSave.cosmetics.unlocked.includes(r.id))
     .map(r=>({value:'reward-'+r.value,name:r.name+' · Belohnungsmotiv',icon:r.icon,art:r.value}))];
 }
 function normalizeGallery(){
   const raw=tfSave.gallery && typeof tfSave.gallery==='object' ? tfSave.gallery : {};
-  const used=new Set(),slots=Array.from({length:6},(_,i)=>{
+  const used=new Set(),slots=Array.from({length:GALLERY_SLOT_COUNT},(_,i)=>{
     const id=Array.isArray(raw.slots)?raw.slots[i]:null,c=typeof id==='string'?TF_BY_ID[id]:null;
     if(!c || !(tfOwned(c.set)[id]>0) || used.has(id))return null;
     used.add(id);return id;
@@ -1291,7 +1339,7 @@ function renderGalleryChoices(){
     `<p class="empty">${!all.length?'Sammle zuerst Karten aus einem Pack. Danach kannst du hier deine Lieblinge aussuchen.':'Hier ist gerade keine weitere Karte frei. Wähle ein anderes Set oder tausche eine Karte an ihrem bisherigen Platz aus.'}</p>`;
 }
 function openGallerySlot(slot){
-  if(!Number.isInteger(slot)||slot<0||slot>=6)return;
+  if(!Number.isInteger(slot)||slot<0||slot>=GALLERY_SLOT_COUNT)return;
   const g=normalizeGallery(),c=TF_BY_ID[g.slots[slot]];gallerySlot=slot;galleryFilter='all';
   galleryDialog.innerHTML=`<div class="gallery-picker-head"><h2 id="galleryPickerTitle">${c?'Dein Lieblingsplatz':'Lieblingskarte wählen'} · ${slot+1}</h2><button type="button" class="rewardclose" data-gallery-close aria-label="Kartenauswahl schließen">✕</button></div>
     ${c?`<p>Hier hängt gerade <b>${esc(c.name)}</b>. Wähle unten eine Karte zum Austauschen.</p><div class="gallery-picker-actions"><button type="button" class="softbtn" data-gallery-view>Karte groß ansehen</button><button type="button" class="softbtn" data-gallery-remove>Aus Galerie entfernen</button></div>`:'<p>Such dir eine deiner gesammelten Karten aus. Jede Karte hat einen Platz in deiner Galerie.</p>'}
