@@ -1,8 +1,13 @@
 {
-  "version": "f06b326e5495dd6bef2a",
+  "version": "16e2f3df0f0f424eb54e",
   "files": [
     "index.html",
     "offline-support.js",
+    "manifest.webmanifest",
+    "icon-180.png",
+    "icon-192.png",
+    "icon-512.png",
+    "icon-maskable.png",
     "assets/runtime/card-b001-5078d0860704c90e.webp",
     "assets/runtime/card-b002-db0ae88c040f3527.webp",
     "assets/runtime/card-b003-4de711d468494d71.webp",

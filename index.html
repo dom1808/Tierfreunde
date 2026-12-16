@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tierfreunde</title>
+<meta name="theme-color" content="#91dafa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tierfreunde">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{
   --bg1:#1b1f3b; --bg2:#2d1b4e; --gold:#f5c542; --txt:#f4f1ff;
@@ -478,8 +485,8 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
 .gallery-pick{border:1px solid #e1d3df;padding:8px;background:#fff;border-radius:14px;color:#604963;text-align:left;min-width:0;display:flex;flex-direction:column;gap:5px}
 .gallery-pick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}.gallery-pick b{font-size:13px;overflow-wrap:anywhere}.gallery-pick small{font-size:11px;line-height:1.4}.gallery-pick:hover{background:#fff1f6;border-color:#c97ea0}.gallery-pick[aria-pressed="true"]{border:2px solid #b96c93;background:#fff0f6}
 .gallery-picks .empty{color:#775e83;line-height:1.6;padding:24px 10px}
-@media(min-width:700px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px}.gallery-frame{--cw:clamp(150px,18vw,210px)}}
-@media(min-width:1100px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;max-width:1020px}.gallery-frame{--cw:clamp(130px,12vw,160px)}}
+@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px}.gallery-frame{--cw:clamp(140px,20vw,205px)}}
+@media(min-width:900px) and (orientation:landscape){.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;max-width:1020px}.gallery-frame{--cw:clamp(135px,15vw,190px)}}
 @media(max-width:560px){#view-gallery{padding:12px 10px 24px}.gallery-wall{padding:24px 12px;border-radius:20px}.gallery-grid{gap:22px 14px}.gallery-frame{--cw:clamp(98px,31vw,168px)}.gallery-frame>button{width:calc(var(--cw) + 16px);height:calc(var(--cw)*88/63 + 16px);padding:7px}.gallery-heading{padding:12px 16px;margin-bottom:24px}.gallery-controls{padding:12px}.gallery-controls label{min-width:160px}.gallery-entry{padding:14px}#galleryPicker{padding:16px}.gallery-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Tierwelten: ruhiger Wechsel im aktuellen Bereich, große Bilderbuch-Cover. */
 .tfsets{width:100%;margin:0 auto 14px;max-width:1050px}
@@ -503,7 +510,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
 .card.tfc.tf-s{background:linear-gradient(145deg,#ffedb0,#dbad66 55%,#c68058)}.tfc.tf-s .tbadge{background:#a26639}.tfc.tf-s .tart{border-color:#e5bd82}.tfc.tf-s .trows{background:#fff5e4}.tfc.tf-s .trows b{color:#926134}.tfc.tf-s .tfact{background:#fff9dc;border-color:#dfbd76}.tfc.full.tf-s .tfact{background:#fff8e4f2}
 .local-file [data-web-only],.standalone [data-web-only]{display:none!important}
 </style>
-<meta name="tierfreunde-version" content="f06b326e5495dd6bef2a">
+<meta name="tierfreunde-version" content="16e2f3df0f0f424eb54e">
 </head>
 <body class="m-tf">
 <div id="app">
@@ -528,7 +535,7 @@ body.m-tf[data-theme="sunset"]{background:var(--tf-sunset-art) center bottom/cov
       <p class="tfnote" id="offlineState" data-web-only role="status"></p>
     </section>
     <section id="view-tfalbum" class="hidden">
-      <button class="gallery-entry" id="openGallery"><span><b>♡ Meine Lieblingsgalerie</b><small>Ein schöner Platz für deine zehn Lieblingskarten</small></span><span aria-hidden="true">→</span></button>
+      <button class="gallery-entry" id="openGallery"><span><b>♡ Meine Lieblingsgalerie</b><small>Ein schöner Platz für deine zwölf Lieblingskarten</small></span><span aria-hidden="true">→</span></button>
       <div class="tfsets" id="tfSets2" style="margin-bottom:12px"></div>
       <div class="filters">
         <select id="tfRar"></select>
@@ -1297,7 +1304,7 @@ const GALLERY_MOTIFS = [
   {value:'night',name:'Sternennacht',icon:'🌙'}
 ];
 const galleryTitleDefault = 'Meine tierischen Schätze';
-const GALLERY_SLOT_COUNT = 10;
+const GALLERY_SLOT_COUNT = 12;
 function galleryMotifs(){
   return [...GALLERY_MOTIFS,...COSMETICS.filter(r=>r.kind==='theme' && r.value!=='classic' && tfSave.cosmetics.unlocked.includes(r.id))
     .map(r=>({value:'reward-'+r.value,name:r.name+' · Belohnungsmotiv',icon:r.icon,art:r.value}))];
