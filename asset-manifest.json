@@ -1,8 +1,13 @@
 {
-  "version": "16e2f3df0f0f424eb54e",
+  "version": "4ba8fe3096bf5c2d92d4",
   "files": [
     "index.html",
     "offline-support.js",
+    "transfer.js",
+    "vendor/qrcode-generator.js",
+    "vendor/jsqr.js",
+    "vendor/jsqr.LICENSE",
+    "vendor/qrcode-generator.LICENSE",
     "manifest.webmanifest",
     "icon-180.png",
     "icon-192.png",
